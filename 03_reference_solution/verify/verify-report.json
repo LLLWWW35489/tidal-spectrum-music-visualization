@@ -1,0 +1,450 @@
+{
+  "tool": "tidal-spectrum verify.mjs",
+  "title": "《潮汐频谱 TIDAL SPECTRUM》自动验收报告",
+  "generatedAt": "2026-12-28T13:54:02.647Z",
+  "node": "v22.23.2",
+  "browser": "msedge.exe",
+  "browserVersion": "159.0.4402.78",
+  "headless": true,
+  "durationMs": 19326,
+  "passLine": 85,
+  "scoreRule": "加权分 = Σ(通过项权重)，满分 100；星标（★）关键项任一失败 → 一票否决（score 记 ≤ 84）",
+  "items": [
+    {
+      "id": "V01",
+      "group": "V",
+      "name": "画布规格：1920×1080 @30fps，全片 96 s = 2880 帧",
+      "weight": 5,
+      "star": true,
+      "pass": true,
+      "detail": "canvas 1920×1080 · fps 30 · 96 s · frames 2880"
+    },
+    {
+      "id": "V02",
+      "group": "V",
+      "name": "S1 片名「潮汐」：t=8s 中部标题区亮像素 ≥ 1500；t=15.5s 淡出后 < 300",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "t=8s 标题区亮像素 12811（≥1500）；t=15.5s 淡出后 1（<300）"
+    },
+    {
+      "id": "V03",
+      "group": "V",
+      "name": "S1 月升：月盘顶边 t=2s→224±6、t=12s→113±6（上移 ≥ 80 px，符合 cy=470−170·easeOutCubic(t/16)）",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "月盘顶边 y：t=2s 224（预期 223.9）→ t=12s 113（预期 112.7），上移 111 px"
+    },
+    {
+      "id": "V04",
+      "group": "V",
+      "name": "S2 潮线：t=24s 列 x=400 检出 ≥ 12 条细亮段（22 条潮线，宽 ≤ 6 px）且 0.5 s 后位置变化（流动）",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "t=24s 列 x=400 检出 22/22 条细亮段（宽 ≤ 6 px，来自 22 条潮线）；t=24.5s 亮段位置已变化 → 流动"
+    },
+    {
+      "id": "V05",
+      "group": "V",
+      "name": "S3 频谱山脉：t=52s 行 y=790 恰好 64 根柱（宽 15–23 px、间隔 4–9 px）",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "行 y=790：64 根柱，宽 19–20 px，间隔 6–7 px，起点 x=124"
+    },
+    {
+      "id": "V06",
+      "group": "V",
+      "name": "S4 爆发：t=70s 暖色像素 ≥ 20000、核心区平均亮度 ≥ 180，且 0.25 s 后帧变化",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "t=70s 暖色像素 41299（≥20000）；核心区平均亮度 231.68（≥180）；平均亮度 70.00→9.66 / 70.25→8.48（拍相位变化）"
+    },
+    {
+      "id": "V07",
+      "group": "V",
+      "name": "S5 退潮：t=90s 片尾标题区亮像素 ≥ 4000（t=82s < 300）；t=95.9s 全帧平均亮度 < 20（渐黑）",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "片尾标题区亮像素：t=82s 0（<300）→ t=90s 13557（≥4000）；t=95.9s 全帧平均亮度 1.41（<20）"
+    },
+    {
+      "id": "V08",
+      "group": "V",
+      "name": "五段差异：t=8/24/52/70/90 五帧哈希互异，平均亮度两两差 ≥ 0.5，S4 暖色像素最多",
+      "weight": 2,
+      "star": false,
+      "pass": true,
+      "detail": "五帧哈希互异；平均亮度 29.5 / 17.74 / 22.09 / 9.66 / 16.31（两两差 ≥ 1.43）；暖色像素 S4=41299 为五段最高"
+    },
+    {
+      "id": "V09",
+      "group": "V",
+      "name": "HUD：t=8s 时间码区亮像素 ≥ 200、帧号区 ≥ 150、进度条区 ≥ 300",
+      "weight": 2,
+      "star": false,
+      "pass": true,
+      "detail": "t=8s：时间码 1060 / 帧号 792 / 进度条 541 亮像素"
+    },
+    {
+      "id": "F01",
+      "group": "F",
+      "name": "干净启动：≤ 20 s 就绪（dataset.ready=true / phase=paused），零 console.error / pageerror，资源全为本机",
+      "weight": 5,
+      "star": true,
+      "pass": true,
+      "detail": "就绪 1282 ms；dataset.ready=true / phase=paused；console.error + pageerror = 0；9 个请求全为本机静态资源"
+    },
+    {
+      "id": "F02",
+      "group": "F",
+      "name": "音频播放：#btn-play → playing、clock=audio、AudioContext running；播 0.9 s 前进 ≥ 0.5 s；seek(95.3) 后进入 ended（t=96, frame=2879）",
+      "weight": 4,
+      "star": true,
+      "pass": true,
+      "detail": "点 #btn-play → playing（clock=audio，audioState=running），0.9 s 后 t=0.87；seek(95.3) 后进入 ended：t=96 / frame 2879"
+    },
+    {
+      "id": "F03",
+      "group": "F",
+      "name": "暂停/继续：暂停后 350 ms 内 t 不变（≤0.02 s）；再播 600 ms 前进 ≥ 0.3 s",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "暂停后 350 ms 内 Δt=0.000（≤0.02）；继续 600 ms 前进 0.57 s（≥0.3）"
+    },
+    {
+      "id": "F04",
+      "group": "F",
+      "name": "时间轴：滑块 input→t=72 / frame 2160 / 段 bloom / 时间码 01:12.0；→ 键 73，← 键 72；seek(33.3)→frame 999",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "滑块 input → t=72 / frame 2160 / bloom / 时间码「01:12.0 / 01:36.0」；→ 键 73、← 键 72；seek(33.3) → frame 999（tideline）"
+    },
+    {
+      "id": "F05",
+      "group": "F",
+      "name": "音画同步：播放中 8 次采样 |t − AudioContext 时钟| 中位 ≤ 1/30 s、最大 ≤ 2/30 s（clock=audio）",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "8 次采样 |t − audioTime|：中位 0.0107 s（≤1/30=0.0333）、最大 0.0107 s（≤2/30）；clock=audio"
+    },
+    {
+      "id": "F06",
+      "group": "F",
+      "name": "快捷键：空格切播放/暂停；4→bloom(64)；5→ebb(80)；M 切换静音",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "4→bloom(64)、5→ebb(80)、M 静音切换 ✓；空格 playing→paused ✓（0.35 s 前进 0.33 s）"
+    },
+    {
+      "id": "F07",
+      "group": "F",
+      "name": "URL 参数：?t=72 → 定格 72 s；?t=72&autoplay=1 → 自动播放 t>72.3；?q=low → 画布 960×540",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "?t=72 → t=72/paused/frame 2160；?t=72&autoplay=1 → playing（0.6 s 后 t=72.61）；?q=low → 960×540 且渲染正常"
+    },
+    {
+      "id": "F08",
+      "group": "F",
+      "name": "段落导航：#btn-next→40；#btn-prev→16；5 个段落 chip，点第 4 个→64 且 data-section=bloom",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "#btn-next→40（range）、#btn-prev→16（tideline）；5 个 chip，点第 4 个 → t=64 且 data-section=bloom"
+    },
+    {
+      "id": "F09",
+      "group": "F",
+      "name": "导出：exportFrameDataUrl(72) 为合法 1920×1080 PNG（>100 KB）；#btn-export 触发下载 toast；tools/export-video.mjs 可导出 PNG 序列",
+      "weight": 3,
+      "star": true,
+      "pass": true,
+      "detail": "exportFrameDataUrl(72) → 802 KB PNG（1920×1080，签名校验通过）；#btn-export → toast「已导出 tidal-spectrum_2160_72.00s.png（约 802 KB）…」；export-video.mjs 导出 2 帧 PNG 序列"
+    },
+    {
+      "id": "F10",
+      "group": "F",
+      "name": "帧确定性：pixelHashAt(8) 两次一致；8/52/70 哈希互异；新开页面重载后 hash(8) 不变",
+      "weight": 2,
+      "star": false,
+      "pass": true,
+      "detail": "hash(8)=8b39d40f 两次一致；hash(52)=adce756e、hash(70)=4b0dd6b1 互异；新页面重载后 hash(8) 仍为 8b39d40f"
+    },
+    {
+      "id": "Q01",
+      "group": "Q",
+      "name": "DSP 一致性：浏览器内算得 bpm=120.0004、frames 2880、beats 192、onsets 196、beatFrames 15、beatPhaseFrame 0，与 track_features.json 一致",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "浏览器内 analyzePcm：bpm=120.0004、frames 2880、beats 192、onsets 196、beatFrames 15、beatPhaseFrame 0；与 track_features.json（bpm 120.0004）一致"
+    },
+    {
+      "id": "Q02",
+      "group": "Q",
+      "name": "拍点网格：192 个拍点，首拍 0、末拍 95.5，相邻间隔 0.5 ± 0.01 s",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "192 个拍点：首 0 / 末 95.5，相邻间隔 0.5 s，最大偏差 0.00000 s（≤0.01）"
+    },
+    {
+      "id": "Q03",
+      "group": "Q",
+      "name": "帧时间轴：renderAt → frame 映射正确（52→1560、8→240、8.02→240、95.9→2877、96→2879、0→0）",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "renderAt 帧号映射：52→1560、8→240、8.02→240、95.9→2877、96→2879、0→0、0.03333333333333333→1"
+    },
+    {
+      "id": "Q04",
+      "group": "Q",
+      "name": "性能：benchmark(30) 的 renderFrame 提交中位 ≤ 8 ms；实测播放帧率 ≥ 24 fps（30 fps 为标称）",
+      "weight": 4,
+      "star": true,
+      "pass": true,
+      "detail": "benchmark(30)：renderFrame 提交中位 0.4 ms（≤8）、P95 0.7 ms；含光栅刷新中位 6.7 ms；实测播放 60.3 fps（151 帧 / 2.51 s，clock=audio）"
+    },
+    {
+      "id": "Q05",
+      "group": "Q",
+      "name": "频谱→柱高映射：t=52s 画布实测 64 柱高与预测式 18+spec^1.25·470·(0.85+0.15·bass) 的 Pearson ≥ 0.95、最高柱下标一致、最大误差 ≤ 25 px",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "t=52s：画布实测 64 柱高 vs 预测式 Pearson=0.9996（≥0.95），最高柱下标 14 一致（spec 峰），最大误差 16.9 px（≤25）；bass=0.854"
+    },
+    {
+      "id": "Q06",
+      "group": "Q",
+      "name": "节拍脉冲：S4 段 16 个拍点帧平均亮度全部高于同拍 +0.25 s 帧（16/16）",
+      "weight": 2,
+      "star": false,
+      "pass": true,
+      "detail": "S4 段 16 个拍点帧平均亮度 全部 > 同拍 +0.25 s 帧（16/16）：均值 9.57 vs 8.49"
+    },
+    {
+      "id": "P01",
+      "group": "P",
+      "name": "四部分齐全：01 需求 / 02 起始工程（含设计素材、数据字典、RUNBOOK）/ 03 参考成品（含测试、verify、导出工具）/ 04 rubric / 05 来源，文件齐全非空",
+      "weight": 5,
+      "star": false,
+      "pass": true,
+      "detail": "47 个关键文件齐全且非空（02_starter / 03_reference_solution / 04_rubric / 05_sources / 01_requirement）"
+    },
+    {
+      "id": "P02",
+      "group": "P",
+      "name": "单元测试：node --test tests/*.test.mjs 全部通过（≥ 30 项、0 失败）",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "node --test：34 通过 / 0 失败（exit 0）"
+    },
+    {
+      "id": "P03",
+      "group": "P",
+      "name": "文档：requirement.md 含 FR/NFR 编号 ≥ 20 条 + 冲突裁决表 + 双向映射；rubric.json 29 条 / 权重和 100 / 通过线 85 且与 rubric.md 一致",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "requirement：FR 20 条 + NFR 14 条，含冲突裁决与双向映射；rubric.json 29 条 / 权重 100 / 通过线 85，与 rubric.md 一致"
+    },
+    {
+      "id": "P04",
+      "group": "P",
+      "name": "来源与授权：LICENSE=MIT；SOURCES_AND_LICENSE.md 声明原创合成 CC0、覆盖 AI 训练与改写、无第三方素材",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "LICENSE=MIT；来源声明含 CC0 / AI 训练 / 改写许可 / 无第三方素材"
+    }
+  ],
+  "summary": {
+    "total": 29,
+    "passed": 29,
+    "failed": 0,
+    "rawScore": 100,
+    "score": 100,
+    "veto": false,
+    "pass": true,
+    "byGroup": {
+      "V": {
+        "items": 9,
+        "weight": 32,
+        "passedWeight": 32,
+        "passed": 9
+      },
+      "F": {
+        "items": 10,
+        "weight": 35,
+        "passedWeight": 35,
+        "passed": 10
+      },
+      "Q": {
+        "items": 6,
+        "weight": 18,
+        "passedWeight": 18,
+        "passed": 6
+      },
+      "P": {
+        "items": 4,
+        "weight": 15,
+        "passedWeight": 15,
+        "passed": 4
+      }
+    }
+  },
+  "metrics": {
+    "unitTests": {
+      "pass": 34,
+      "fail": 0,
+      "exit": 0
+    },
+    "loadMs": 1282,
+    "v02": {
+      "t8": 12811,
+      "t155": 1
+    },
+    "v03": {
+      "y2": 224,
+      "y12": 113,
+      "exp2": 223.9,
+      "exp12": 112.7
+    },
+    "v04": {
+      "runs24": 22,
+      "runs245": 17
+    },
+    "v06": {
+      "warm": 41299,
+      "core": 231.68,
+      "m1": 9.66,
+      "m2": 8.48
+    },
+    "v07": {
+      "t82": 0,
+      "t90": 13557,
+      "m959": 1.41
+    },
+    "v08": [
+      {
+        "t": 8,
+        "hash": "8b39d40f",
+        "meanLum": 29.5,
+        "warm": 1024
+      },
+      {
+        "t": 24,
+        "hash": "5a8a7d13",
+        "meanLum": 17.74,
+        "warm": 742
+      },
+      {
+        "t": 52,
+        "hash": "adce756e",
+        "meanLum": 22.09,
+        "warm": 10888
+      },
+      {
+        "t": 70,
+        "hash": "4b0dd6b1",
+        "meanLum": 9.66,
+        "warm": 41299
+      },
+      {
+        "t": 90,
+        "hash": "a97ff403",
+        "meanLum": 16.31,
+        "warm": 1141
+      }
+    ],
+    "v09": {
+      "tc": 1060,
+      "fr": 792,
+      "pr": 541
+    },
+    "f02": {
+      "tAfter900ms": 0.8713333333333333,
+      "clock": "audio"
+    },
+    "f05": {
+      "lags": [
+        0,
+        0.0107,
+        0.008,
+        0.008,
+        0.0107,
+        0.0107,
+        0.0107,
+        0.0107
+      ],
+      "clocks": [
+        "audio",
+        "audio",
+        "audio",
+        "audio",
+        "audio",
+        "audio",
+        "audio",
+        "audio"
+      ]
+    },
+    "f09": {
+      "pngBytes": 820867,
+      "toast": "已导出 tidal-spectrum_2160_72.00s.png（约 802 KB）"
+    },
+    "q01": {
+      "bpm": 120.0004290015399,
+      "jsonCheck": {
+        "bpmJson": 120.0004,
+        "bpmComputed": 120.0004,
+        "framesJson": 2880,
+        "framesComputed": 2880,
+        "beatsJson": 192,
+        "beatsComputed": 192
+      }
+    },
+    "q04": {
+      "bench": {
+        "n": 30,
+        "submitMedianMs": 0.4,
+        "submitP95Ms": 0.7,
+        "frameMedianMs": 6.7,
+        "frameP95Ms": 14.3,
+        "frameMaxMs": 15
+      },
+      "fpsInfo": {
+        "fps": 60.3,
+        "frames": 151,
+        "seconds": 2.51,
+        "t": 22.471333333333334,
+        "clock": "audio"
+      }
+    },
+    "q05": {
+      "corr": 0.9996,
+      "argH": 14,
+      "argP": 14,
+      "maxDiff": 16.92,
+      "bass": 0.854
+    },
+    "q06": {
+      "beatMean": 9.57,
+      "offMean": 8.49,
+      "higher": 16
+    }
+  }
+}

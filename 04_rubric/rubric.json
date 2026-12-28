@@ -1,0 +1,51 @@
+{
+  "id": "tidal-spectrum-rubric",
+  "work": "潮汐频谱 TIDAL SPECTRUM",
+  "version": "1.0.0",
+  "date": "2026-12-28",
+  "passLine": 85,
+  "totalWeight": 100,
+  "scoreRule": "加权分 = Σ(通过项权重)，满分 100；通过线 85。",
+  "vetoRule": "星标（critical=true）条目任一未通过 → 一票否决：最终得分记 ≤ 84 且判 FAIL。",
+  "verifier": "03_reference_solution/verify/verify.mjs（无头浏览器自动判定，报告 verify-report.json）",
+  "groups": {
+    "V": { "name": "视觉 Visual", "items": 9, "weight": 32 },
+    "F": { "name": "功能 Functional", "items": 10, "weight": 35 },
+    "Q": { "name": "定量 Quantitative", "items": 6, "weight": 18 },
+    "P": { "name": "交付 Package", "items": 4, "weight": 15 }
+  },
+  "items": [
+    { "id": "V01", "group": "V", "name": "画布规格：1920×1080 @30fps，全片 96 s = 2880 帧", "weight": 5, "critical": true, "passIf": "snapshot().canvas = 1920×1080 且 fps=30、duration=96、meta.frames=2880", "failIf": "任一项不符（或画布为其它尺寸且非 ?q=low）", "evidence": "verify → V01；页面右上 HUD 规格行" },
+    { "id": "V02", "group": "V", "name": "S1 片名「潮汐」：t=8s 亮像素 ≥1500；t=15.5s 淡出后 <300", "weight": 4, "critical": false, "passIf": "t=8 标题区 (840..1080,537..645) 亮度≥180 像素数 ≥1500 且 t=15.5 时 <300", "failIf": "t=8 <1500（片名缺失/过暗）或 t=15.5 ≥300（未淡出）", "evidence": "verify → V02；screenshots/01_moonrise_t08.png；design/reference/01_moonrise.png" },
+    { "id": "V03", "group": "V", "name": "S1 月升：月盘顶边 t=2s→224±6、t=12s→113±6（上移 ≥80 px）", "weight": 4, "critical": false, "passIf": "列 x=960 自上而下首个「连续 24 行亮度≥100」的 y：t=2 ∈[218,230]、t=12 ∈[107,119]，且 y(2)−y(12) ≥ 80", "failIf": "任一超差或上移 <80 px（月亮未动/方向错）", "evidence": "verify → V03；design/reference/01_moonrise.png" },
+    { "id": "V04", "group": "V", "name": "S2 潮线：t=24s 列 x=400 检出 ≥12 条细亮段（宽 ≤6 px）且 0.5 s 后位置变化", "weight": 4, "critical": false, "passIf": "t=24 列 x=400 的亮度≥30 连续段中宽 ≤6 px 的 ≥12 条，且 t=24 与 t=24.5 段集合不同", "failIf": "细亮段 <12 或两时刻完全相同（静止）", "evidence": "verify → V04；screenshots/02_tideline_t24.png" },
+    { "id": "V05", "group": "V", "name": "S3 频谱山脉：t=52s 行 y=790 恰好 64 根柱（宽 15–23 px、间隔 4–9 px）", "weight": 4, "critical": false, "passIf": "t=52 行 y=790（亮度≥60）亮段恰 64 段、每段宽 15..23、相邻间隔 4..9", "failIf": "柱数≠64 或宽度/间隔越界", "evidence": "verify → V05；screenshots/03_range_t52.png" },
+    { "id": "V06", "group": "V", "name": "S4 爆发：t=70s 暖色像素 ≥20000、核心区平均亮度 ≥180、0.25 s 后帧变化", "weight": 4, "critical": false, "passIf": "t=70 全屏暖色像素(R≥100 且 R−B≥40) ≥20000；核心区 (950..970,530..550) 均亮 ≥180；t=70 与 t=70.25 全帧平均亮度差 ≥0.3", "failIf": "任一项不满足", "evidence": "verify → V06；screenshots/04_bloom_t70.png" },
+    { "id": "V07", "group": "V", "name": "S5 退潮：t=90s 片尾标题区亮像素 ≥4000（t=82 <300）；t=95.9s 全帧平均亮度 <20", "weight": 3, "critical": false, "passIf": "t=90 区域 (480..1440,390..480) 亮度≥180 像素 ≥4000；t=82 同区 <300；t=95.9 全帧均亮 <20", "failIf": "任一项不满足", "evidence": "verify → V07；screenshots/05_ebb_t90.png" },
+    { "id": "V08", "group": "V", "name": "五段差异：t=8/24/52/70/90 五帧哈希互异，平均亮度两两差 ≥0.5，S4 暖色像素最多", "weight": 2, "critical": false, "passIf": "5 帧 pixelHash 互不相同；各帧全帧均亮两两绝对差 ≥0.5；暖色像素 S4(t=70) 为五者最大", "failIf": "存在同哈希 / 均亮过于接近 / S4 不是最暖", "evidence": "verify → V08" },
+    { "id": "V09", "group": "V", "name": "HUD：t=8s 时间码区 ≥200、帧号区 ≥150、进度条区 ≥300 亮像素", "weight": 2, "critical": false, "passIf": "t=8：区域(120..360,1035..1062) 亮≥120 像素 ≥200；区域(1590..1805,1035..1062) ≥150；区域(120..290,1006..1016) 亮≥100 像素 ≥300", "failIf": "任一区域不达标", "evidence": "verify → V09" },
+
+    { "id": "F01", "group": "F", "name": "干净启动：≤20 s 就绪，phase=paused，零 console.error/pageerror，资源全同源", "weight": 5, "critical": true, "passIf": "打开后 ≤20 s 内 data-ready=true 且 phase=paused、t=0；console.error 与 pageerror 均为 0；全部请求为 127.0.0.1 同源（无外链）", "failIf": "超时未就绪 / 出现错误 / 存在外部请求", "evidence": "verify → F01" },
+    { "id": "F02", "group": "F", "name": "音频播放：点 #btn-play → playing、clock=audio、AudioContext running；0.9 s 前进 ≥0.5 s；seek(95.3) 后进入 ended（t=96, frame=2879）", "weight": 4, "critical": true, "passIf": "点击 #btn-play 后 phase=playing；snapshot().clock='audio'；stats().audioState='running'；0.9 s 后 t≥0.5；seek(95.3) 后 6 s 内 phase=ended 且 t=96、frame=2879", "failIf": "任一项不满足（如 clock='perf' 或未进入 ended）", "evidence": "verify → F02" },
+    { "id": "F03", "group": "F", "name": "暂停/继续：暂停后 350 ms 内 Δt ≤0.02 s；继续 600 ms 前进 ≥0.3 s", "weight": 4, "critical": false, "passIf": "播放中点 #btn-play → paused，350 ms 后 |Δt|≤0.02；再点 → playing，600 ms 后 t 前进 ≥0.3", "failIf": "暂停时 t 仍前进 或 继续后不前进", "evidence": "verify → F03" },
+    { "id": "F04", "group": "F", "name": "时间轴：滑块 input→t=72/frame 2160/bloom/01:12.0；→ 键 73，← 键 72；seek(33.3)→frame 999", "weight": 4, "critical": false, "passIf": "对 #seek 设置 value=72 并派发 input 事件后 snapshot t=72、frame=2160、section=bloom、#time-label='01:12.0 / 01:36.0'；ArrowRight→t=73、ArrowLeft→t=72；seek(33.3)→frame=999 且 section=tideline", "failIf": "任一项不符", "evidence": "verify → F04" },
+    { "id": "F05", "group": "F", "name": "音画同步：播放中 8 次采样 |t − audioTime()| 中位 ≤1/30 s、最大 ≤2/30 s", "weight": 3, "critical": false, "passIf": "clock 恒为 'audio'；8 次采样误差中位 ≤0.0333 s 且最大 ≤0.0667 s", "failIf": "clock 非 audio 或误差超限", "evidence": "verify → F05" },
+    { "id": "F06", "group": "F", "name": "快捷键：空格切播放/暂停；4→bloom(64)；5→ebb(80)；M 静音切换", "weight": 3, "critical": false, "passIf": "按 '4' → t=64 section=bloom；'5' → t=80 section=ebb；'m' 使 muted true 再按回 false；Space → playing 且 0.35 s 前进 >0.1，再 Space → paused", "failIf": "任一按键无响应或结果错", "evidence": "verify → F06" },
+    { "id": "F07", "group": "F", "name": "URL 参数：?t=72 定格；?t=72&autoplay=1 自动播放 t>72.3；?q=low 画布 960×540", "weight": 4, "critical": false, "passIf": "?t=72 → t=72/paused/frame 2160/bloom；?t=72&autoplay=1 → playing 且 0.6 s 后 t>72.3；?q=low → quality=low 且 canvas 960×540 且可渲染", "failIf": "任一参数无效或子页面报错", "evidence": "verify → F07" },
+    { "id": "F08", "group": "F", "name": "段落导航：#btn-next→40；#btn-prev→16；5 个 chip 点第 4 个→64 且 data-section=bloom", "weight": 3, "critical": false, "passIf": "seek(20) 后 #btn-next → t=40 range；#btn-prev → t=16 tideline；#chips .chip 共 5 个；点第 4 个 → t=64、section=bloom、html[data-section]=bloom", "failIf": "任一步不符", "evidence": "verify → F08" },
+    { "id": "F09", "group": "F", "name": "导出：exportFrameDataUrl(72) 为合法 1920×1080 PNG（>100 KB）；#btn-export 触发 toast；export-video.mjs 可导出 PNG 序列", "weight": 3, "critical": true, "passIf": "dataURL 前缀 data:image/png;base64,，解码 >100000 字节、PNG 签名正确、IHDR 1920×1080；点 #btn-export 后 #toast 含「已导出」与文件名 tidal-spectrum_2160_72.00s.png；node tools/export-video.mjs --from=0 --to=1 --no-mp4 退出码 0 且产出 2 个 PNG", "failIf": "任一项不满足", "evidence": "verify → F09；screenshots/00_export_t72.png" },
+    { "id": "F10", "group": "F", "name": "帧确定性：pixelHashAt(8) 两次一致；8/52/70 哈希互异；新开页面重载后 hash(8) 不变", "weight": 2, "critical": false, "passIf": "同页 pixelHashAt(8) 两次相等；h(8)、h(52)、h(70) 三者互异；新开页面 hash(8) 与首次一致", "failIf": "任一哈希漂移", "evidence": "verify → F10" },
+
+    { "id": "Q01", "group": "Q", "name": "DSP 一致性：bpm=120.0004、frames 2880、beats 192、onsets 196、beatFrames 15、beatPhaseFrame 0，与 track_features.json 一致", "weight": 3, "critical": false, "passIf": "featuresMeta()：|bpm−120|≤0.01、frames=2880、beats=192、onsets=196、beatFrames=15、beatPhaseFrame=0；stats().jsonCheck 的 bpm/beats/frames 与 JSON 一致；JSON 文件本身 meta.bpm≈120、beatCount=192、onsets 长度 196", "failIf": "任一项不符", "evidence": "verify → Q01" },
+    { "id": "Q02", "group": "Q", "name": "拍点网格：192 个拍点，首拍 0、末拍 95.5，间隔 0.5±0.01 s", "weight": 3, "critical": false, "passIf": "beatTimes() 长度 192，[0]=0，末位=95.5，相邻间隔最大偏差 ≤0.01", "failIf": "长度/端点/间隔不符", "evidence": "verify → Q02" },
+    { "id": "Q03", "group": "Q", "name": "帧时间轴：52→1560、8→240、8.02→240、95.9→2877、96→2879、0→0", "weight": 3, "critical": false, "passIf": "renderAt 上述各 t 返回的 frame 精确相等（另含 1/30→1）", "failIf": "任一不符", "evidence": "verify → Q03" },
+    { "id": "Q04", "group": "Q", "name": "性能：benchmark(30) submit 中位 ≤8 ms；实测播放 ≥24 fps", "weight": 4, "critical": true, "passIf": "benchmark(30).submitMedianMs ≤8；playFps(2.5).fps ≥24", "failIf": "任一项不达标", "evidence": "verify → Q04（metrics.q04）" },
+    { "id": "Q05", "group": "Q", "name": "频谱→柱高映射：t=52s 实测 64 柱高与预测式 Pearson ≥0.95、最高柱同下标、最大误差 ≤25 px", "weight": 3, "critical": true, "passIf": "以 spectrumAt(1560) 与 snapshot().energy.bass 代入 h=18+spec^1.25·470·(0.85+0.15·bass) 得预测值；从画布实测 64 柱高：Pearson ≥0.95、argmax 相同、max|diff| ≤25", "failIf": "任一项不满足", "evidence": "verify → Q05（metrics.q05）" },
+    { "id": "Q06", "group": "Q", "name": "节拍脉冲：S4 段 16 个拍点帧平均亮度全部高于同拍 +0.25 s 帧（16/16）", "weight": 2, "critical": false, "passIf": "对 k=0..15 取 t=64+0.5k 与 64+0.5k+0.25 的全帧平均亮度：前者大于后者 16/16，且均值更高", "failIf": "未达 16/16 或均值未更高", "evidence": "verify → Q06（metrics.q06）" },
+
+    { "id": "P01", "group": "P", "name": "四部分齐全：01 需求 / 02 起始工程（含设计素材、数据字典、RUNBOOK）/ 03 参考成品（含测试、verify、导出工具）/ 04 rubric / 05 来源", "weight": 5, "critical": false, "passIf": "verify 清单内 47 个关键文件全部存在且体积不低于门槛（非空壳）", "failIf": "任一文件缺失或过小", "evidence": "verify → P01" },
+    { "id": "P02", "group": "P", "name": "单元测试：node --test tests/*.test.mjs 全部通过（≥30 项、0 失败）", "weight": 4, "critical": false, "passIf": "在 03_reference_solution 下执行 node --test \"tests/*.test.mjs\" 退出码 0，# pass ≥30，# fail = 0", "failIf": "退出码非 0 / 通过数 <30 / 有失败", "evidence": "verify → P02（metrics.unitTests）" },
+    { "id": "P03", "group": "P", "name": "文档：requirement.md 含 FR/NFR ≥20 条 + 冲突裁决表 + 双向映射；rubric.json 29 条/权重和 100/通过线 85 且与 rubric.md 一致", "weight": 3, "critical": false, "passIf": "requirement.md 中唯一 FR 编号 ≥12、NFR 编号 ≥8，含「冲突裁决」「双向」；rubric.json items=29、权重和=100、passLine=85、分组权重 V32/F35/Q18/P15；29 个 id 全部出现在 rubric.md", "failIf": "任一项不满足", "evidence": "verify → P03" },
+    { "id": "P04", "group": "P", "name": "来源与授权：LICENSE=MIT；SOURCES_AND_LICENSE.md 声明原创合成 CC0、覆盖 AI 训练与改写、无第三方素材", "weight": 3, "critical": false, "passIf": "LICENSE 含 'MIT License' 与 'Permission is hereby granted'；SOURCES_AND_LICENSE.md 含 'CC0'、'AI'、'训练'、'改写'、'无第三方'", "failIf": "任一关键词缺失", "evidence": "verify → P04；05_sources/SOURCES_AND_LICENSE.md" }
+  ]
+}

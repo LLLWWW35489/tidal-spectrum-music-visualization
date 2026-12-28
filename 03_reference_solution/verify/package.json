@@ -1,0 +1,13 @@
+{
+  "name": "tidal-spectrum-verify",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《潮汐频谱 TIDAL SPECTRUM》自动验收脚本依赖（仅 playwright-core；使用系统已装 Edge/Chrome，不下载浏览器）",
+  "scripts": {
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

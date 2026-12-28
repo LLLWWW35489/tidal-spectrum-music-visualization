@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-ready="false" data-phase="loading" data-section="moonrise">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮汐频谱 TIDAL SPECTRUM · 起始工程</title>
+<link rel="icon" href="data:,">
+<!-- 起始工程：DOM 壳 + 控件已给出（id 不得改，验收依赖它们）。样式可自由调整。 -->
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #05070d; color: #dcefff; }
+  body { font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  main { max-width: 1280px; margin: 0 auto; padding: 18px 20px 36px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+  header h1 { font-size: 20px; font-weight: 700; letter-spacing: .04em; margin: 0; }
+  header h1 small { font-weight: 400; color: #7f9bbd; font-size: 13px; margin-left: 10px; letter-spacing: 0; }
+  header span { font-size: 12px; color: #7f9bbd; }
+  #stage-wrap { border: 1px solid rgba(53,224,208,.28); border-radius: 10px; overflow: hidden; background: #03060e; }
+  #stage { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+  button, select {
+    background: #0c1626; color: #dcefff; border: 1px solid #22344e; border-radius: 8px;
+    padding: 7px 12px; font-size: 13px; cursor: pointer; font-family: inherit;
+  }
+  button:hover, select:hover { border-color: #35e0d0; }
+  button.primary { background: #11404a; border-color: #35e0d0; font-weight: 700; min-width: 92px; }
+  button:disabled { opacity: .45; cursor: default; }
+  label { font-size: 12px; color: #7f9bbd; display: inline-flex; align-items: center; gap: 6px; }
+  .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; color: #cfe8ff; margin-left: auto; }
+  #seek { width: 100%; margin: 14px 0 6px; accent-color: #35e0d0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chip { border-radius: 999px; padding: 5px 12px; font-size: 12.5px; color: #9fc6df; }
+  .chip b { color: #35e0d0; margin-right: 2px; }
+  .chip.active { border-color: #35e0d0; color: #f2fbff; background: #0e2a33; }
+  .foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 12px; color: #7f9bbd; }
+  .toast { color: #ffd88a; opacity: 0; transition: opacity .25s; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>潮汐频谱 TIDAL SPECTRUM<small>起始工程 · 1920×1080 @ 30 fps · 96 s · 2880 帧 · Canvas 2D 零依赖</small></h1>
+    <span>空格 播放/暂停 · ← → ±1s · 1–5 切段 · M 静音</span>
+  </header>
+
+  <div id="stage-wrap">
+    <canvas id="stage" width="1920" height="1080" aria-label="潮汐频谱 画面"></canvas>
+  </div>
+
+  <div class="bar">
+    <button id="btn-play" class="primary">▶ 播放</button>
+    <button id="btn-prev">⏮ 上一段</button>
+    <button id="btn-next">下一段 ⏭</button>
+    <button id="btn-restart">↺ 从头</button>
+    <button id="btn-mute">🔊 有声</button>
+    <label>画质
+      <select id="quality">
+        <option value="high">1080p</option>
+        <option value="low">540p（省性能）</option>
+      </select>
+    </label>
+    <button id="btn-export">⬇ 导出当前帧 PNG</button>
+    <span id="time-label" class="mono">00:00.0 / 01:36.0</span>
+  </div>
+
+  <input id="seek" type="range" min="0" max="96" step="0.1" value="0" aria-label="时间轴">
+  <div id="chips" class="chips" aria-label="段落"></div>
+
+  <div class="foot">
+    <span id="status">初始化…</span>
+    <span id="toast" class="toast"></span>
+  </div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

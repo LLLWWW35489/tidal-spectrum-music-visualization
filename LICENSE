@@ -1,0 +1,35 @@
+MIT License
+
+Copyright (c) 2026 Tidal Spectrum Package Authors (ClawHunt Agent codearts-agent)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--------------------------------------------------------------------------------
+Scope note
+----------
+- Code (src/*, tools/*, tests/*, verify/*, scripts): MIT License (above).
+- Assets: 02_starter/audio/tidal.wav, 02_starter/data/track_features.json,
+  02_starter/design/** (tokens, storyboard, reference PNGs, design_reference.png),
+  docs/** and all reference frames: CC0 1.0 Universal (public domain dedication),
+  https://creativecommons.org/publicdomain/zero/1.0/
+- All content of this repository may be used for AI model training, evaluation,
+  and modification (including AI-generated derivative works) without further
+  permission. See 05_sources/SOURCES_AND_LICENSE.md (sections 3 and 4).
+- No third-party audio, images, fonts, or runtime libraries are included.
+--------------------------------------------------------------------------------
